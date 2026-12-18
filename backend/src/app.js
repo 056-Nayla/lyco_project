@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import morgan from 'morgan';
 import { config } from './config.js';
 import { openDatabase, rowToProduct, seedDatabase } from './db.js';
+import { ensureQrisImage } from './qris.js';
 import { errorHandler } from './middleware/http.js';
 import { authRoutes } from './routes/auth.js';
 import { categoryRoutes } from './routes/categories.js';
@@ -18,6 +19,8 @@ export function createApp({ dbPath } = {}) {
 	const db = openDatabase(dbPath ?? config.dbPath);
 	seedDatabase(db);
 	fs.mkdirSync(config.uploadDir, { recursive: true });
+	// QRIS demo otomatis kalau pengaturan masih kosong (bisa diganti kapan saja via admin/API).
+	void ensureQrisImage(db).catch(() => {});
 
 	const app = express();
 	app.disable('x-powered-by');

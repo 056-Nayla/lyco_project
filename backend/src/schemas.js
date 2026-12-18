@@ -26,6 +26,10 @@ export const productQuerySchema = z.object({
 	offset: z.coerce.number().int().min(0).default(0)
 });
 
+export const qrisPayloadSchema = z.object({
+	payload: z.string().trim().min(1, 'Payload QRIS wajib diisi.').max(512, 'Payload maksimal 512 karakter.')
+});
+
 export const categorySchema = z.object({
 	name: z.string().trim().min(1, 'Nama kategori wajib diisi.').max(60)
 });
@@ -86,7 +90,15 @@ export const createOrderSchema = z.object({
 		}),
 	table_no: z.string().trim().max(20).default(''),
 	note: z.string().trim().max(300).default(''),
+	order_type: z.enum(['dinein', 'takeaway', 'delivery']).optional().default('takeaway'),
+	payment: z.enum(['qris', 'cashier']).optional().default('qris'),
+	address: z.string().trim().max(300).optional().default(''),
+	lat: z.number().min(-90).max(90).optional(),
+	lng: z.number().min(-180).max(180).optional(),
 	items: z.array(orderItemSchema).min(1, 'Keranjang masih kosong.').max(50, 'Maksimal 50 baris item.')
+}).refine((v) => v.order_type !== 'delivery' || v.address.length > 0, {
+	message: 'Alamat antar wajib diisi untuk delivery.',
+	path: ['address']
 });
 
 export const mineOrdersQuerySchema = z.object({

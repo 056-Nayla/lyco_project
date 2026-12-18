@@ -25,7 +25,7 @@ export function orderRoutes(db) {
 		'/',
 		validate(createOrderSchema),
 		ah(async (req, res) => {
-			const { buyer_name, buyer_session, buyer_phone, table_no, note, items } = req.body;
+			const { buyer_name, buyer_session, buyer_phone, table_no, note, order_type, address, lat, lng, payment, items } = req.body;
 			const getPrice = db.prepare('SELECT price, name FROM products WHERE id = ?');
 			const clean = items.map((it) => {
 				const row = getPrice.get(it.id);
@@ -50,9 +50,9 @@ export function orderRoutes(db) {
 			const phone = normalizePhone(buyer_phone ?? '');
 			const info = db
 				.prepare(
-					'INSERT INTO orders (code, buyer_name, buyer_session, buyer_phone, table_no, note, items, total, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+					'INSERT INTO orders (code, buyer_name, buyer_session, buyer_phone, table_no, note, order_type, address, lat, lng, payment, items, total, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
 				)
-				.run(code, buyer_name, buyer_session, phone, table_no, note, JSON.stringify(clean), total, 'baru');
+				.run(code, buyer_name, buyer_session, phone, table_no, note, order_type ?? 'takeaway', address ?? '', lat ?? null, lng ?? null, payment ?? 'qris', JSON.stringify(clean), total, 'baru');
 			const row = db.prepare('SELECT * FROM orders WHERE id = ?').get(Number(info.lastInsertRowid));
 			return res.status(201).json(rowToOrder(row));
 		})
@@ -127,6 +127,68 @@ export function orderRoutes(db) {
 				}
 			}
 			return res.json({ ...order, wa });
+		})
+	);
+
+	// Riwayat transaksi (admin — filter tanggal + status, untuk tabel & export).
+	// Query: from=YYYY-MM-DD, to=YYYY-MM-DD (zona Asia/Jakarta, inklusif), status opsional.
+	r.get(
+		'/history',
+		requireAuth,
+		ah(async (req, res) => {
+			const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+			const status = typeof req.query.status === 'string' ? req.query.status : '';
+			if (status && !['baru', 'diproses', 'selesai', 'batal'].includes(status)) {
+				return res.status(400).json({ error: 'Status tidak valid.' });
+			}
+			const todayKey = new Intl.DateTimeFormat('en-CA', {
+				timeZone: 'Asia/Jakarta',
+				year: 'numeric',
+				month: '2-digit',
+				day: '2-digit'
+			}).format(new Date());
+			const from = typeof req.query.from === 'string' && DATE_RE.test(req.query.from) ? req.query.from : todayKey.slice(0, 7) + '-01';
+			const to = typeof req.query.to === 'string' && DATE_RE.test(req.query.to) ? req.query.to : todayKey;
+			if (from > to) {
+				return res.status(400).json({ error: 'Tanggal awal tidak boleh lewat tanggal akhir.' });
+			}
+			// Batas WIB → UTC untuk kolom created_at (UTC).
+			const startUtc = new Date(`${from}T00:00:00+07:00`).toISOString().slice(0, 19).replace('T', ' ');
+			const endExclusive = new Date(new Date(`${to}T00:00:00+07:00`).getTime() + 86400000)
+				.toISOString().slice(0, 19).replace('T', ' ');
+			const args = [startUtc, endExclusive];
+			const statusClause = status ? 'AND status = ?' : '';
+			if (status) args.push(status);
+			const rows = db
+				.prepare(
+					`SELECT * FROM orders WHERE created_at >= ? AND created_at < ? ${statusClause} ORDER BY id DESC LIMIT 500`
+				)
+				.all(...args);
+			const items = rows.map((row) => {
+				const o = rowToOrder(row);
+				let summary = '';
+				let itemCount = 0;
+				try {
+					const its = Array.isArray(o.items) ? o.items : [];
+					itemCount = its.reduce((n, it) => n + (it.qty || 0), 0);
+					summary = its.map((it) => `${it.qty}x ${it.name}`).join(', ');
+				} catch {
+					summary = '';
+				}
+				return {
+					id: o.id,
+					code: o.code,
+					buyer_name: o.buyer_name,
+					table_no: o.table_no,
+					itemCount,
+					summary,
+					total: o.total,
+					status: o.status,
+					created_at: o.created_at
+				};
+			});
+			const total = items.reduce((n, it) => n + it.total, 0);
+			return res.json({ from, to, status: status || 'semua', count: items.length, total, items });
 		})
 	);
 

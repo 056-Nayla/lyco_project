@@ -53,6 +53,11 @@ export function openDatabase(dbPath = config.dbPath) {
 			buyer_phone TEXT NOT NULL DEFAULT '',
 			table_no TEXT NOT NULL DEFAULT '',
 			note TEXT NOT NULL DEFAULT '',
+			order_type TEXT NOT NULL DEFAULT 'takeaway',
+			address TEXT NOT NULL DEFAULT '',
+			lat REAL,
+			lng REAL,
+			payment TEXT NOT NULL DEFAULT 'qris',
 			items TEXT NOT NULL,
 			total INTEGER NOT NULL,
 			status TEXT NOT NULL DEFAULT 'baru',
@@ -71,6 +76,21 @@ export function openDatabase(dbPath = config.dbPath) {
 	} catch {
 		// abaikan — tabel baru sudah mencakup kolom via CREATE TABLE di bawah ini pada DB fresh
 		// (kolom didefinisikan di CREATE TABLE IF NOT EXISTS di atas untuk DB baru via fallback).
+	}
+	// Migrasi ringan: kolom delivery/online (order_type, address, lat, lng).
+	for (const [col, ddl] of [
+		['order_type', "ALTER TABLE orders ADD COLUMN order_type TEXT NOT NULL DEFAULT 'takeaway';"],
+		['address', "ALTER TABLE orders ADD COLUMN address TEXT NOT NULL DEFAULT '';"],
+		['payment', "ALTER TABLE orders ADD COLUMN payment TEXT NOT NULL DEFAULT 'qris';"],
+		['lat', 'ALTER TABLE orders ADD COLUMN lat REAL;'],
+		['lng', 'ALTER TABLE orders ADD COLUMN lng REAL;']
+	]) {
+		try {
+			const cols = db.prepare('PRAGMA table_info(orders)').all();
+			if (!cols.some((c) => c.name === col)) db.exec(ddl);
+		} catch {
+			// abaikan — DB fresh sudah mencakup kolom via CREATE TABLE
+		}
 	}
 	// Pastikan kolom ada untuk DB fresh yang dibuat sebelum migrasi sempat jalan:
 	try {
@@ -131,6 +151,11 @@ export function rowToOrder(row) {
 		buyer_phone: row.buyer_phone ?? '',
 		table_no: row.table_no ?? '',
 		note: row.note ?? '',
+		order_type: row.order_type ?? 'takeaway',
+		address: row.address ?? '',
+		lat: row.lat ?? null,
+		lng: row.lng ?? null,
+		payment: row.payment ?? 'qris',
 		items,
 		total: row.total,
 		status: row.status,

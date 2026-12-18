@@ -239,6 +239,13 @@ export const uploadImageApi = (file: File) => {
 	return apiUpload<{ url: string }>('/api/uploads', form);
 };
 
+// ── Admin: QRIS dinamis — generate PNG dari string payload, tersimpan ke settings ──
+export const generateQrisApi = (payload: string) =>
+	api<{ url: string; qrisImage: string }>('/api/settings/qris', {
+		method: 'POST',
+		body: JSON.stringify({ payload })
+	});
+
 // ── Pesanan (sesi pembeli antar pengguna) ───────────────────────────
 export type OrderStatus = 'baru' | 'diproses' | 'selesai' | 'batal';
 export type OrderItemInput = {
@@ -257,6 +264,11 @@ export type Order = {
 	buyer_phone: string;
 	table_no: string;
 	note: string;
+	order_type: 'dinein' | 'takeaway' | 'delivery';
+	address: string;
+	lat: number | null;
+	lng: number | null;
+	payment: 'qris' | 'cashier';
 	items: (OrderItemInput & { price: number; qty: number })[];
 	total: number;
 	status: OrderStatus;
@@ -278,6 +290,11 @@ export type CreateOrderInput = {
 	buyer_phone?: string;
 	table_no?: string;
 	note?: string;
+	order_type?: 'dinein' | 'takeaway' | 'delivery';
+	address?: string;
+	lat?: number;
+	lng?: number;
+	payment?: 'qris' | 'cashier';
 	items: OrderItemInput[];
 };
 
@@ -320,6 +337,32 @@ export type WeeklyReport = {
 
 /** Laporan penjualan minggu berjalan (admin). Dihitung live di backend. */
 export const getWeeklyReport = () => api<WeeklyReport>('/api/orders/report/weekly');
+
+export type HistoryItem = {
+	id: number;
+	code: string;
+	buyer_name: string;
+	table_no: string;
+	itemCount: number;
+	summary: string;
+	total: number;
+	status: OrderStatus;
+	created_at: string;
+};
+export type HistoryResponse = {
+	from: string;
+	to: string;
+	status: string;
+	count: number;
+	total: number;
+	items: HistoryItem[];
+};
+
+/** Riwayat transaksi (admin) — filter tanggal WIB + status. */
+export const getOrderHistory = (from: string, to: string, status?: string) =>
+	api<HistoryResponse>(
+		`/api/orders/history?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}${status && status !== 'semua' ? `&status=${encodeURIComponent(status)}` : ''}`
+	);
 
 // ── Meja & QR ───────────────────────────────────────────────────────
 export type TableInfo = {

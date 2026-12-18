@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import DatePicker from '#lib/components/DatePicker.svelte';
 	import {
 		ArrowDown,
 		ArrowLeft,
@@ -46,11 +47,13 @@
 		deleteCategoryApi,
 		deleteProductApi,
 		deleteTableApi,
+		generateQrisApi,
 		getAllOrders,
 		getRole,
 		getToken,
 		getUsername,
 		getWaConfig,
+		getOrderHistory,
 		getWeeklyReport,
 		login as apiLogin,
 		reorderCategoriesApi,
@@ -69,6 +72,7 @@
 		type OrderStatus,
 		type TableInfo,
 		type AdminRole,
+		type HistoryResponse,
 		type WeeklyReport
 	} from '#lib/api.js';
 	import {
@@ -473,6 +477,7 @@
 	$effect(() => {
 		if (tab === 'laporan' && authed) {
 			void loadReport();
+			void loadHistory();
 			const t = setInterval(() => void loadReport(), 30000);
 			return () => clearInterval(t);
 		}
@@ -516,6 +521,109 @@
 	function shiftEdit(s: Shift): void {
 		shiftForm = { id: s.id, name: s.name, time: s.time, days: s.days };
 		shiftError = '';
+	}
+
+	// ── Riwayat transaksi (filter tanggal + export CSV/Excel) ──
+	function wibToday(): string {
+		const parts = new Intl.DateTimeFormat('en-CA', {
+			timeZone: 'Asia/Jakarta',
+			year: 'numeric',
+			month: '2-digit',
+			day: '2-digit'
+		}).format(new Date());
+		return parts;
+	}
+	let histFrom = $state(wibToday().slice(0, 7) + '-01');
+	let histTo = $state(wibToday());
+	let histStatus = $state('semua');
+	let history = $state<HistoryResponse | null>(null);
+	let histLoading = $state(false);
+	let histError = $state('');
+
+	async function loadHistory(): Promise<void> {
+		if (!getToken()) {
+			histError = 'Butuh login backend untuk melihat riwayat.';
+			return;
+		}
+		if (!histFrom || !histTo) {
+			histError = 'Isi tanggal awal dan akhir dulu.';
+			return;
+		}
+		histLoading = true;
+		histError = '';
+		try {
+			history = await getOrderHistory(histFrom, histTo, histStatus);
+		} catch (e) {
+			histError = errMsg(e, 'Gagal memuat riwayat.');
+		} finally {
+			histLoading = false;
+		}
+	}
+
+	function fmtHistTime(iso: string): string {
+		const d = new Date(iso.replace(' ', 'T') + 'Z');
+		if (Number.isNaN(d.getTime())) return iso;
+		return d.toLocaleString('id-ID', {
+			timeZone: 'Asia/Jakarta',
+			day: '2-digit',
+			month: '2-digit',
+			year: 'numeric',
+			hour: '2-digit',
+			minute: '2-digit'
+		});
+	}
+
+	function csvCell(v: string | number): string {
+		const s = String(v ?? '');
+		return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+	}
+
+	/** Unduh riwayat yang tampil sebagai CSV (bisa dibuka di Excel, sudah termasuk ringkasan). */
+	function exportHistoryCsv(): void {
+		if (!history || history.items.length === 0) return;
+		const perStatus: Record<string, { count: number; total: number }> = {};
+		for (const it of history.items) {
+			const s = perStatus[it.status] ?? { count: 0, total: 0 };
+			s.count += 1;
+			s.total += it.total;
+			perStatus[it.status] = s;
+		}
+		const summary: string[][] = [
+			['RINGKASAN RIWAYAT TRANSAKSI LYCO'],
+			[`Periode`, `${history.from} s/d ${history.to}`],
+			[`Total transaksi`, `${history.items.length}`],
+			[`Total omzet (Rp)`, `${history.total}`]
+		];
+		for (const st of [`baru`, `diproses`, `selesai`, `batal`]) {
+			const s = perStatus[st];
+			if (s) summary.push([`Status ${st}`, `${s.count} transaksi`, `Rp${s.total}`]);
+		}
+		const head = [`Tanggal`, `Kode`, `Pembeli`, `Meja`, `Item`, `Jml Item`, `Total (Rp)`, `Status`];
+		const lines = history.items.map((it) =>
+			[
+				fmtHistTime(it.created_at),
+				it.code,
+				it.buyer_name,
+				`Meja` + (it.table_no ? ` ${it.table_no}` : ` -`),
+				it.summary,
+				it.itemCount,
+				it.total,
+				it.status
+			]
+			.map(csvCell)
+			.join(`;`)
+		);
+		const totalRow = [``, ``, ``, ``, `TOTAL`, ``, history.total, ``].map(csvCell).join(`;`);
+		const csv = `\uFEFF` + [...summary.map((r) => r.map(csvCell).join(`;`)), ``, head.join(`;`), ...lines, ``, totalRow].join(`\n`);
+		const blob = new Blob([csv], { type: `text/csv;charset=utf-8` });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement(`a`);
+		a.href = url;
+		a.download = `riwayat-lyco-${history.from}_${history.to}.csv`;
+		document.body.appendChild(a);
+		a.click();
+		a.remove();
+		URL.revokeObjectURL(url);
 	}
 
 	onMount(async () => {
@@ -926,6 +1034,8 @@
 	let draft = $state<SiteSettings>({ ...defaultSettings });
 	let savedMsg = $state('');
 	let qrisUploading = $state(false);
+	let qrisPayload = $state('');
+	let qrisGenerating = $state(false);
 
 	$effect(() => {
 		if (tab === 'pengaturan') {
@@ -949,6 +1059,29 @@
 			savedMsg = errMsg(e, 'Gagal mengupload QR QRIS.');
 		} finally {
 			qrisUploading = false;
+		}
+	}
+
+	/** Generate ulang gambar QR dari string payload (dinamis, bisa ganti kapan saja). */
+	async function generateQris(): Promise<void> {
+		if (!qrisPayload.trim()) {
+			savedMsg = 'Isi string payload QRIS dulu (dari bank/merchant).';
+			return;
+		}
+		if (!getToken()) {
+			savedMsg = 'Generate butuh login backend (bukan mode lokal).';
+			return;
+		}
+		qrisGenerating = true;
+		try {
+			const res = await generateQrisApi(qrisPayload.trim());
+			draft.qrisImage = res.qrisImage;
+			applySettings({ ...site.current, qrisImage: res.qrisImage });
+			savedMsg = 'QR QRIS baru terpasang dari payload — langsung tampil ke pelanggan.';
+		} catch (e) {
+			savedMsg = errMsg(e, 'Gagal generate QR QRIS.');
+		} finally {
+			qrisGenerating = false;
 		}
 	}
 
@@ -1069,7 +1202,7 @@
 		</div>
 	</main>
 {:else}
-	<div class="flex min-h-dvh bg-industrial text-white">
+	<div class="flex h-dvh overflow-hidden bg-industrial text-white">
 		{#if sidebarOpen}
 			<button
 				type="button"
@@ -1081,7 +1214,7 @@
 
 		<!-- Sidebar desktop ala Rubys -->
 		<aside
-			class="hidden w-64 shrink-0 border-r border-white/10 bg-[#12151D] lg:flex lg:flex-col"
+			class="hidden h-dvh w-64 shrink-0 border-r border-white/10 bg-[#12151D] lg:flex lg:flex-col"
 			aria-label="Navigasi admin"
 		>
 			<div class="flex items-center gap-3 border-b border-white/10 px-5 py-4">
@@ -1218,7 +1351,7 @@
 		</aside>
 
 		<!-- Kolom utama -->
-		<div class="flex min-w-0 flex-1 flex-col">
+		<div class="flex h-dvh min-w-0 flex-1 flex-col overflow-y-auto">
 			<header class="sticky top-0 z-30 border-b border-white/10 bg-[#12151D]/90 backdrop-blur-xl">
 				<div class="flex items-center justify-between gap-3 px-4 py-4 sm:px-6">
 					<div class="flex min-w-0 items-center gap-3">
@@ -1974,6 +2107,7 @@
 												<p class="font-medium text-white">{o.buyer_name}</p>
 												<p class="text-xs {o.buyer_phone ? 'text-white/50' : 'text-red-300/80'}">{o.buyer_phone ? `WA: ${o.buyer_phone}` : 'Tanpa No. WA'}</p>
 												<p class="text-xs text-white/50">{o.table_no ? `Meja ${o.table_no}` : 'Tanpa no. meja'}</p>
+												<p class="mt-0.5 text-xs font-semibold {o.payment === 'cashier' ? 'text-amber-200' : 'text-sky-200'}">{o.payment === 'cashier' ? 'Bayar di Kasir' : 'QRIS'}</p>
 											</td>
 											<td class="px-4 py-3 text-white/70">
 												{o.items.reduce((n, l) => n + l.qty, 0)} item
@@ -2029,6 +2163,23 @@
 													</ul>
 													{#if o.note}
 														<p class="mt-2 text-xs text-white/50">Catatan: {o.note}</p>
+													{/if}
+													<p class="mt-1 text-xs text-white/50">
+														Tipe: {o.order_type === 'delivery' ? 'Delivery' : o.order_type === 'dinein' ? 'Makan di Tempat' : 'Bawa Pulang'}
+														• Bayar: {o.payment === 'cashier' ? 'Kasir' : 'QRIS'}
+													</p>
+													{#if o.order_type === 'delivery' && o.address}
+														<p class="mt-1 text-xs text-white/50">Antar ke: {o.address}</p>
+													{/if}
+													{#if o.order_type === 'delivery' && o.lat != null && o.lng != null}
+														<a
+															href={`https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lng}`}
+															target="_blank"
+															rel="noopener"
+															class="mt-1 inline-block text-xs font-semibold text-sky-200 underline decoration-dotted underline-offset-2"
+														>
+															{o.lat.toFixed(6)}, {o.lng.toFixed(6)} • buka titik di Maps
+														</a>
 													{/if}
 												</td>
 											</tr>
@@ -2131,6 +2282,68 @@
 							</div>
 						</div>
 					{/if}
+					<div class="{cardCls} mt-4 p-5">
+						<h2 class="font-heading text-base font-semibold text-white">Riwayat Transaksi</h2>
+						<p class="mt-1 text-sm text-white/60">Tarik tanggal untuk melihat semua transaksi, lalu export ke Excel (CSV).</p>
+						<div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+							<div>
+								<label for="h-from" class={labelCls}>Dari tanggal</label>
+								<DatePicker id="h-from" bind:value={histFrom} max={wibToday()} />
+							</div>
+							<div>
+								<label for="h-to" class={labelCls}>Sampai tanggal</label>
+								<DatePicker id="h-to" bind:value={histTo} max={wibToday()} />
+							</div>
+							<div>
+								<label for="h-status" class={labelCls}>Status</label>
+								<select id="h-status" bind:value={histStatus} class={inputCls}>
+									<option value="semua">Semua</option>
+									<option value="baru">Baru</option>
+									<option value="diproses">Diproses</option>
+									<option value="selesai">Selesai</option>
+									<option value="batal">Batal</option>
+								</select>
+							</div>
+							<div class="flex items-end gap-2 sm:col-span-2 lg:col-span-2">
+								<button type="button" onclick={() => void loadHistory()} disabled={histLoading} class="{btnPrimary} h-10 flex-1">Terapkan</button>
+								<button type="button" onclick={exportHistoryCsv} disabled={!history || history.items.length === 0} class="{btnOutline} h-10 flex-1 disabled:opacity-40">Export Excel</button>
+							</div>
+						</div>
+						{#if histError}
+							<p class="mt-3 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-200">{histError}</p>
+						{/if}
+						{#if history}
+							<p class="mt-3 text-sm text-white/60">{history.count} transaksi � Total {formatRupiah(history.total)} <span class="text-white/40">({history.from} s/d {history.to})</span></p>
+							<div class="mt-3 overflow-x-auto">
+								<table class="w-full min-w-[860px] text-left text-sm">
+								<thead>
+									<tr class="border-b border-white/10 text-xs tracking-wider text-white/60 uppercase">
+									<th class="px-4 py-3 font-medium">Tanggal</th>
+									<th class="px-4 py-3 font-medium">Kode</th>
+									<th class="px-4 py-3 font-medium">Pembeli</th>
+									<th class="px-4 py-3 font-medium">Meja</th>
+									<th class="px-4 py-3 font-medium">Item</th>
+									<th class="px-4 py-3 font-medium">Total</th>
+									<th class="px-4 py-3 font-medium">Status</th>
+									</tr>
+								</thead>
+								<tbody>
+								{#each history.items as it (it.id)}
+									<tr class="border-b border-white/10 last:border-0 hover:bg-white/5">
+									<td class="px-4 py-3 whitespace-nowrap text-white/70">{fmtHistTime(it.created_at)}</td>
+									<td class="px-4 py-3 font-mono font-bold text-white">{it.code}</td>
+									<td class="px-4 py-3 text-white">{it.buyer_name}</td>
+									<td class="px-4 py-3 text-white/70">{it.table_no ? `Meja ${it.table_no}` : '-'}</td>
+									<td class="px-4 py-3 max-w-56 truncate text-white/70" title={it.summary}>{it.itemCount} item � {it.summary}</td>
+									<td class="px-4 py-3 font-semibold text-white">{formatRupiah(it.total)}</td>
+									<td class="px-4 py-3"><span class="inline-flex rounded-lg px-2 py-1 text-xs font-semibold {ORDER_CLS[it.status]}">{ORDER_LABEL[it.status]}</span></td>
+									</tr>
+								{/each}
+								</tbody>
+								</table>
+							</div>
+						{/if}
+					</div>
 					<p class="mt-3 text-sm text-white/60">
 						Otomatis diperbarui tiap 30 detik dari data pesanan terbaru — berlaku untuk minggu ini dan minggu-minggu berikutnya.
 					</p>
@@ -2361,6 +2574,27 @@
 								{:else}
 									<span class="text-sm text-white/40">Belum ada QR terpasang.</span>
 								{/if}
+							</div>
+							<div class="sm:col-span-2">
+								<label for="s-qrispayload" class={labelCls}>Generate dari payload (dinamis)</label>
+								<textarea
+									id="s-qrispayload"
+									rows="2"
+									bind:value={qrisPayload}
+									placeholder="Tempel string payload QRIS merchant dari bank, cth. 00020101…"
+									class="w-full rounded-xl border border-white/15 bg-[#0F1319] px-3 py-2.5 font-mono text-xs text-white placeholder:text-white/30 focus:border-white/50 focus:outline-none"
+								></textarea>
+								<p class="mt-1 text-xs text-white/40">
+									QR dibuat ulang dari payload ini dan langsung tampil di web + aplikasi. Ganti payload kapan saja untuk ganti QR.
+								</p>
+								<button
+									type="button"
+									onclick={() => void generateQris()}
+									disabled={qrisGenerating}
+									class="{btnOutline} mt-2"
+								>
+									{qrisGenerating ? 'Membuat QR…' : 'Generate QR dari Payload'}
+								</button>
 							</div>
 						</div>
 					{#if savedMsg}

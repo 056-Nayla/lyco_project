@@ -41,6 +41,7 @@
 	let buyerPhone = $state('');
 	let tableNo = $state('');
 	let note = $state('');
+	let payment = $state<'qris' | 'cashier'>('qris');
 	let formError = $state('');
 	let submitting = $state(false);
 	let lastOrder = $state<Order | null>(null);
@@ -53,6 +54,7 @@
 		buyerPhone = getBuyerPhone();
 		tableNo = dineIn.code;
 		note = '';
+		payment = 'qris';
 		formError = '';
 		lastOrder = null;
 		step = 'form';
@@ -130,6 +132,7 @@
 				buyer_phone: wa,
 				table_no: tableNo.trim(),
 				note: note.trim(),
+				payment,
 				items: cart.lines.map((l) => ({
 					id: l.id,
 					name: l.name,
@@ -253,7 +256,19 @@
 			{:else if step === 'qris' && lastOrder}
 				<div class="flex flex-1 flex-col items-center gap-2 overflow-y-auto p-6 text-center">
 					<QrCode size={40} class="text-white" />
-					<p class="font-heading text-lg font-semibold text-white">Bayar via QRIS</p>
+					<p class="font-heading text-lg font-semibold text-white">
+						{lastOrder.payment === 'cashier' ? 'Bayar di Kasir' : 'Bayar via QRIS'}
+					</p>
+					{#if lastOrder.payment === 'cashier'}
+						<p class="text-sm text-white/60">
+							Tunjukkan kode di bawah ke kasir untuk di-scan — total
+							<span class="font-bold text-white">{formatRupiah(lastOrder.total)}</span>
+						</p>
+						<p class="mt-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3 font-mono text-2xl font-bold tracking-widest text-white">
+							{lastOrder.code}
+						</p>
+						<p class="text-xs text-white/40">Kasir memindai kode ini untuk menemukan pesananmu.</p>
+					{:else}
 					<p class="text-sm text-white/60">
 						Scan kode di bawah sebesar <span class="font-bold text-white">{formatRupiah(lastOrder.total)}</span>
 						untuk pesanan <span class="font-mono font-bold text-white">{lastOrder.code}</span>
@@ -273,16 +288,17 @@
 						</p>
 					{/if}
 					<p class="text-xs text-white/40">Bisa scan pakai GoPay, OVO, DANA, atau m-banking apa pun.</p>
+					{/if}
 					<button
 						type="button"
 						onclick={() => {
-							if (lastOrder) waForOrder(lastOrder, true);
+							if (lastOrder) waForOrder(lastOrder, lastOrder.payment !== 'cashier');
 							step = 'done';
 						}}
 						class="btn-lyco-solid mt-3 inline-flex h-11 w-full items-center justify-center gap-2 text-sm font-semibold"
 					>
 						<MessageCircle size={17} />
-						Saya Sudah Bayar — Kirim via WA
+						{lastOrder.payment === 'cashier' ? 'Kirim via WA' : 'Saya Sudah Bayar — Kirim via WA'}
 					</button>
 					<button
 						type="button"
@@ -359,6 +375,31 @@
 						{#if formError}
 							<p class="text-sm text-red-300">{formError}</p>
 						{/if}
+						<div>
+							<span class="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50">Metode pembayaran</span>
+							<div class="grid grid-cols-2 gap-2">
+								<button
+									type="button"
+									onclick={() => (payment = 'qris')}
+									aria-pressed={payment === 'qris'}
+									class="rounded-xl border px-3 py-2.5 text-sm font-semibold {payment === 'qris' ? 'border-white bg-white text-[#12151D]' : 'border-white/15 bg-[#0F1319] text-white/70 hover:bg-white/10'}"
+								>
+									<QrCode size={15} class="mr-1.5 inline" />
+									QRIS
+								</button>
+								<button
+									type="button"
+									onclick={() => (payment = 'cashier')}
+									aria-pressed={payment === 'cashier'}
+									class="rounded-xl border px-3 py-2.5 text-sm font-semibold {payment === 'cashier' ? 'border-white bg-white text-[#12151D]' : 'border-white/15 bg-[#0F1319] text-white/70 hover:bg-white/10'}"
+								>
+									Kasir
+								</button>
+							</div>
+							<p class="mt-1 text-xs text-white/40">
+								{payment === 'qris' ? 'Scan QR lalu kirim bukti via WA.' : 'Tunjukkan kode transaksi ke kasir untuk di-scan.'}
+							</p>
+						</div>
 						<button
 							type="button"
 							onclick={submitOrder}

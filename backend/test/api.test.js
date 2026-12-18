@@ -196,6 +196,32 @@ describe('orders', () => {
 		orderId = res.body.id;
 	});
 
+	it('buat pesanan delivery + GPS -> 201, tanpa alamat -> 400', async () => {
+		const bad = await api.post('/api/orders').send({
+			buyer_name: 'Antar',
+			buyer_session: session,
+			order_type: 'delivery',
+			address: '',
+			items: [{ id: 1, name: 'X', price: 1, qty: 1 }]
+		});
+		assert.equal(bad.status, 400);
+
+		const res = await api.post('/api/orders').send({
+			buyer_name: 'Antar',
+			buyer_session: session,
+			order_type: 'delivery',
+			address: 'Jl. Mawar No. 10, Sampang',
+			lat: -7.123456,
+			lng: 113.123456,
+			items: [{ id: 1, name: 'X', price: 1, qty: 1 }]
+		});
+		assert.equal(res.status, 201);
+		assert.equal(res.body.order_type, 'delivery');
+		assert.equal(res.body.address, 'Jl. Mawar No. 10, Sampang');
+		assert.equal(res.body.lat, -7.123456);
+		assert.equal(res.body.lng, 113.123456);
+	});
+
 	it('mine mengembalikan pesanan sesi tsb', async () => {
 		const res = await api.get(`/api/orders/mine?session=${session}`);
 		assert.equal(res.status, 200);
@@ -299,5 +325,45 @@ describe('tables', () => {
 			.delete('/api/tables/1')
 			.set('Authorization', `Bearer ${superToken}`);
 		assert.equal(ok.status, 200);
+	});
+
+	it('generate QRIS dinamis dari payload (ganti-ganti)', async () => {
+		const anon = await api.post('/api/settings/qris').send({ payload: 'X' });
+		assert.equal(anon.status, 401);
+
+		const bad = await api
+			.post('/api/settings/qris')
+			.set('Authorization', `Bearer ${superToken}`)
+			.send({ payload: '' });
+		assert.equal(bad.status, 400);
+
+		const res = await api
+			.post('/api/settings/qris')
+			.set('Authorization', `Bearer ${superToken}`)
+			.send({ payload: 'LYCO-TEST-PAYLOAD-123' });
+		assert.equal(res.status, 201);
+		assert.match(res.body.url, /^\/uploads\/qris-\d+\.png$/);
+
+		const after = await api.get('/api/settings');
+		assert.equal(after.body.qrisImage, res.body.url);
+	});
+
+	it('buat pesanan cashier (bayar di kasir) -> 201 + payment tersimpan', async () => {
+		const res = await api.post('/api/orders').send({
+			buyer_name: 'Kasir',
+			buyer_session: 'cashier-session-1',
+			payment: 'cashier',
+			items: [{ id: 1, name: 'X', price: 1, qty: 1 }]
+		});
+		assert.equal(res.status, 201);
+		assert.equal(res.body.payment, 'cashier');
+
+		const bad = await api.post('/api/orders').send({
+			buyer_name: 'Kasir',
+			buyer_session: 'cashier-session-1',
+			payment: 'ngaco',
+			items: [{ id: 1, name: 'X', price: 1, qty: 1 }]
+		});
+		assert.equal(bad.status, 400);
 	});
 });
