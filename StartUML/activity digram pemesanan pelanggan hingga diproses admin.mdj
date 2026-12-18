@@ -1,0 +1,1425 @@
+{
+	"_type": "Project",
+	"_id": "AAAAAAFF+h6SjaM2Hec=",
+	"name": "Untitled",
+	"ownedElements": [
+		{
+			"_type": "BPMNProcess",
+			"_id": "AAAAAAGIalrH9F/QGPM=",
+			"_parent": {
+				"$ref": "AAAAAAFF+h6SjaM2Hec="
+			},
+			"name": "Business Process",
+			"ownedElements": [
+				{
+					"_type": "BPMNDiagram",
+					"_id": "AAAAAAGIalrH9V/Rgvk=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "BPMN Diagram",
+					"defaultDiagram": true,
+					"ownedViews": [
+						{
+							"_type": "RectangleView",
+							"_id": "AAAAAAGhpCBh09OF59o=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 32,
+							"top": 32,
+							"width": 384,
+							"height": 832
+						},
+						{
+							"_type": "RectangleView",
+							"_id": "AAAAAAGhpCCuL9OQFQU=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 456,
+							"top": 32,
+							"width": 384,
+							"height": 832
+						},
+						{
+							"_type": "RectangleView",
+							"_id": "AAAAAAGhpCDKUtOVVa4=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 872,
+							"top": 32,
+							"width": 384,
+							"height": 832
+						},
+						{
+							"_type": "BPMNTaskView",
+							"_id": "AAAAAAGhpCFAYNPAdes=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCFAYNO+eeo="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "AAAAAAGhpCFAYNPBYLc=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCFAYNPAdes="
+									},
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 126,
+									"top": 141,
+									"width": 176,
+									"height": 13,
+									"text": "buka katalog pilih produk",
+									"wordWrap": true
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 126,
+							"top": 136,
+							"width": 176,
+							"height": 24,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCFAYNPBYLc="
+							}
+						},
+						{
+							"_type": "BPMNTaskView",
+							"_id": "AAAAAAGhpCFJUNPIU8M=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCFJUNPGkVA="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "AAAAAAGhpCFJUNPJq6Y=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCFJUNPIU8M="
+									},
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 126,
+									"top": 181,
+									"width": 176,
+									"height": 13,
+									"text": "tambah produk ke keranjang",
+									"wordWrap": true
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 126,
+							"top": 176,
+							"width": 176,
+							"height": 24,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCFJUNPJq6Y="
+							}
+						},
+						{
+							"_type": "BPMNTaskView",
+							"_id": "AAAAAAGhpCFRe9PQ9PU=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCFRe9PO8YQ="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "AAAAAAGhpCFRe9PR0eU=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCFRe9PQ9PU="
+									},
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 120,
+									"top": 269,
+									"width": 184,
+									"height": 13,
+									"text": "ubah jumlah atau hapus item",
+									"wordWrap": true
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 120,
+							"top": 264,
+							"width": 184,
+							"height": 24,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCFRe9PR0eU="
+							}
+						},
+						{
+							"_type": "BPMNTaskView",
+							"_id": "AAAAAAGhpCFcptPY+JI=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCFcptPWXg4="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "AAAAAAGhpCFcptPZMZo=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCFcptPY+JI="
+									},
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 120,
+									"top": 309,
+									"width": 184,
+									"height": 13,
+									"text": "isi nama meja dan catatan",
+									"wordWrap": true
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 120,
+							"top": 304,
+							"width": 184,
+							"height": 23,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCFcptPZMZo="
+							}
+						},
+						{
+							"_type": "BPMNTaskView",
+							"_id": "AAAAAAGhpCFm79Pgd4c=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCFm7tPewlg="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "AAAAAAGhpCFm79Phe5M=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCFm79Pgd4c="
+									},
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 138,
+									"top": 393,
+									"width": 136,
+									"height": 13,
+									"text": "perbaiki data pesanan",
+									"wordWrap": true
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 138,
+							"top": 388,
+							"width": 136,
+							"height": 24,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCFm79Phe5M="
+							}
+						},
+						{
+							"_type": "BPMNTaskView",
+							"_id": "AAAAAAGhpCFvOdPoWGg=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCFvOdPmRec="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "AAAAAAGhpCFvOdPpAtU=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCFvOdPoWGg="
+									},
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 160,
+									"top": 437,
+									"width": 104,
+									"height": 13,
+									"text": "kirim pesan",
+									"wordWrap": true
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 160,
+							"top": 432,
+							"width": 104,
+							"height": 23,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCFvOdPpAtU="
+							}
+						},
+						{
+							"_type": "BPMNTaskView",
+							"_id": "AAAAAAGhpCF4itPwds4=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCF4itPu9HE="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "AAAAAAGhpCF4itPx1ko=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCF4itPwds4="
+									},
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 160,
+									"top": 587,
+									"width": 136,
+									"height": 13,
+									"text": "terima kode pesanan",
+									"wordWrap": true
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 160,
+							"top": 576,
+							"width": 136,
+							"height": 36,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCF4itPx1ko="
+							}
+						},
+						{
+							"_type": "BPMNTaskView",
+							"_id": "AAAAAAGhpCF/WNP4vtU=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCF/WNP25sg="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "AAAAAAGhpCF/WNP5Oag=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCF/WNP4vtU="
+									},
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 568,
+									"top": 497,
+									"width": 176,
+									"height": 13,
+									"text": "simpan pesanan buat kode",
+									"wordWrap": true
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 568,
+							"top": 488,
+							"width": 176,
+							"height": 32,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCF/WNP5Oag="
+							}
+						},
+						{
+							"_type": "BPMNTaskView",
+							"_id": "AAAAAAGhpCGIfdQAH3o=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCGIfdP+rRg="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "AAAAAAGhpCGIfdQB4eA=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCGIfdQAH3o="
+									},
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 984,
+									"top": 683,
+									"width": 168,
+									"height": 13,
+									"text": "Lihat pesanan masuk",
+									"wordWrap": true
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 984,
+							"top": 672,
+							"width": 168,
+							"height": 36,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCGIfdQB4eA="
+							}
+						},
+						{
+							"_type": "BPMNTaskView",
+							"_id": "AAAAAAGhpCGP8tQItKM=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCGP8tQGkFY="
+							},
+							"subViews": [
+								{
+									"_type": "LabelView",
+									"_id": "AAAAAAGhpCGP8tQJJxI=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCGP8tQItKM="
+									},
+									"font": "Arial;13;0",
+									"parentStyle": true,
+									"left": 976,
+									"top": 739,
+									"width": 200,
+									"height": 13,
+									"text": "mulai memproses pesanan",
+									"wordWrap": true
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 976,
+							"top": 728,
+							"width": 200,
+							"height": 36,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCGP8tQJJxI="
+							}
+						},
+						{
+							"_type": "BPMNGatewayView",
+							"_id": "AAAAAAGhpCILadQehdY=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCILaNQcaUU="
+							},
+							"subViews": [
+								{
+									"_type": "NodeLabelView",
+									"_id": "AAAAAAGhpCILadQfsOQ=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCILadQehdY="
+									},
+									"model": {
+										"$ref": "AAAAAAGhpCILaNQcaUU="
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 572.5009765625,
+									"top": 269.5,
+									"width": 150.998046875,
+									"height": 13,
+									"alpha": -1.5707963267948966,
+									"distance": 36
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 568,
+							"top": 224,
+							"width": 160,
+							"height": 32,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCILadQfsOQ="
+							}
+						},
+						{
+							"_type": "BPMNGatewayView",
+							"_id": "AAAAAAGhpCIXS9QnMJY=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCIXS9QlqsA="
+							},
+							"subViews": [
+								{
+									"_type": "NodeLabelView",
+									"_id": "AAAAAAGhpCIXS9QoIbU=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCIXS9QnMJY="
+									},
+									"model": {
+										"$ref": "AAAAAAGhpCIXS9QlqsA="
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 564.5009765625,
+									"top": 389.5,
+									"width": 150.998046875,
+									"height": 13,
+									"alpha": -1.5707963267948966,
+									"distance": 36
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 560,
+							"top": 344,
+							"width": 160,
+							"height": 32,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCIXS9QoIbU="
+							}
+						},
+						{
+							"_type": "BPMNEventView",
+							"_id": "AAAAAAGhpCItadQwkpA=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCItadQuAMg="
+							},
+							"subViews": [
+								{
+									"_type": "NodeLabelView",
+									"_id": "AAAAAAGhpCItadQxVPk=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCItadQwkpA="
+									},
+									"model": {
+										"$ref": "AAAAAAGhpCItadQuAMg="
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 159.25732421875,
+									"top": 117.5,
+									"width": 105.4853515625,
+									"height": 13,
+									"alpha": -1.5707963267948966,
+									"distance": 36
+								}
+							],
+							"fillColor": "#000000",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 192,
+							"top": 72,
+							"width": 40,
+							"height": 32,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCItadQxVPk="
+							}
+						},
+						{
+							"_type": "BPMNEventView",
+							"_id": "AAAAAAGhpCKiF9Q7x7A=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCKiFtQ57Sw="
+							},
+							"subViews": [
+								{
+									"_type": "NodeLabelView",
+									"_id": "AAAAAAGhpCKiF9Q8cuc=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCKiF9Q7x7A="
+									},
+									"model": {
+										"$ref": "AAAAAAGhpCKiFtQ57Sw="
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 597.418701171875,
+									"top": 857.5,
+									"width": 101.16259765625,
+									"height": 13,
+									"alpha": -1.5707963267948966,
+									"distance": 36
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 624,
+							"top": 808,
+							"width": 48,
+							"height": 40,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCKiF9Q8cuc="
+							}
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "AAAAAAGhpCSLlNRWFBs=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 585,
+							"top": 229,
+							"width": 151,
+							"height": 38,
+							"text": "keanjang berisi item?"
+						},
+						{
+							"_type": "BPMNSequenceFlowView",
+							"_id": "AAAAAAGhpCnendT4DTg=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCnenNT2hOQ="
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "AAAAAAGhpCnendT5cQU=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCnendT4DTg="
+									},
+									"model": {
+										"$ref": "AAAAAAGhpCnenNT2hOQ="
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 227,
+									"top": 113,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "AAAAAAGhpCnendT4DTg="
+									},
+									"edgePosition": 1
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "AAAAAAGhpCFAYNPAdes="
+							},
+							"tail": {
+								"$ref": "AAAAAAGhpCItadQwkpA="
+							},
+							"lineStyle": 2,
+							"points": "213:104;213:136",
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCnendT5cQU="
+							}
+						},
+						{
+							"_type": "BPMNSequenceFlowView",
+							"_id": "AAAAAAGhpCn9OtUBwpc=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCn9OtT/pes="
+							},
+							"subViews": [
+								{
+									"_type": "EdgeLabelView",
+									"_id": "AAAAAAGhpCn9OtUCgFM=",
+									"_parent": {
+										"$ref": "AAAAAAGhpCn9OtUBwpc="
+									},
+									"model": {
+										"$ref": "AAAAAAGhpCn9OtT/pes="
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 228,
+									"top": 161,
+									"height": 13,
+									"alpha": 1.5707963267948966,
+									"distance": 15,
+									"hostEdge": {
+										"$ref": "AAAAAAGhpCn9OtUBwpc="
+									},
+									"edgePosition": 1
+								}
+							],
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"head": {
+								"$ref": "AAAAAAGhpCFJUNPIU8M="
+							},
+							"tail": {
+								"$ref": "AAAAAAGhpCFAYNPAdes="
+							},
+							"lineStyle": 2,
+							"points": "214:160;214:176",
+							"nameLabel": {
+								"$ref": "AAAAAAGhpCn9OtUCgFM="
+							}
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpCwRtNUmpAw=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "648:256;648:280"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpCxHZdUqdz8=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "648:256;227:254"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpC07vNU6EBg=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "224:248;224:248"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpC1XWNU97Ww=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "227:254;227:264"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpC8qP9Vnjd8=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "304:272;304:272"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpC9W6NVqGB0=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "648:280;304:279"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "AAAAAAGhpC/Z8NVxwHs=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;11;0",
+							"parentStyle": false,
+							"left": 416,
+							"top": 232,
+							"width": 41.306640625,
+							"height": 23,
+							"text": "Tidak"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "AAAAAAGhpDBZb9V//KY=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;11;0",
+							"parentStyle": false,
+							"left": 425,
+							"top": 263,
+							"width": 24.93603515625,
+							"height": 23,
+							"text": "Ya"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDFY/dWl9+c=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "224:200;224:224"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDGL09WoORI=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "224:224;647:225"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "AAAAAAGhpDJbFNW63to=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"left": 578,
+							"top": 349,
+							"width": 142,
+							"height": 38,
+							"text": "data pesanan valid?"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDQ2BNXdQ08=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "224:288;224:304"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDRxZNXh78A=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "224:326;224:342"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDSHdtXkNOo=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "224:342;640:344"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDV2OtX90VY=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "624:373;219:370"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDXfutYMRXc=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "640:376;640:400"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDZVGNYu82E=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "219:369;219:389"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDbNadZEQIA=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "216:410;216:433"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDgobdZV7/U=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "640:400;271:400"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "AAAAAAGhpDhzldZjccM=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;11;0",
+							"parentStyle": false,
+							"left": 416,
+							"top": 354,
+							"width": 41.306640625,
+							"height": 23,
+							"text": "Tidak"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "AAAAAAGhpDiNrtZqVJM=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;11;0",
+							"parentStyle": false,
+							"left": 424,
+							"top": 384,
+							"width": 24.93603515625,
+							"height": 23,
+							"text": "Ya"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDjNpNZun/A=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "216:453;216:464"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDkOxNZx56A=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "215:464;647:465"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDnFOtaYIFg=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "647:464;647:489"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDscC9axAtY=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "648:520;648:551"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDtAKNa0H98=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "648:551;241:551"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpDuoj9bRIMc=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "241:551;241:575"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpD0Ag9bo524=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "240:608;240:640"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpD1M9Nbr4qY=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "240:640;1064:644"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpD1wx9buLnM=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "1063:644;1063:672"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpD2RltbxHcQ=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "1056:704;1056:729"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpD3fRdb4q30=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "1056:765;1056:781"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpD4Iv9b7pkA=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "1056:782;647:784"
+						},
+						{
+							"_type": "FreelineEdgeView",
+							"_id": "AAAAAAGhpD4h49b+i8s=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"lineStyle": 1,
+							"points": "647:784;647:808"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "AAAAAAGhpEATRdckkmQ=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;15;0",
+							"parentStyle": false,
+							"left": 170,
+							"top": 40,
+							"width": 81.7333984375,
+							"height": 27,
+							"text": "Pelanggan"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "AAAAAAGhpEAlJtcpotk=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;15;0",
+							"parentStyle": false,
+							"left": 602,
+							"top": 34,
+							"width": 104,
+							"height": 42,
+							"text": "System Lyco"
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "AAAAAAGhpEA1jtcusjI=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;15;0",
+							"parentStyle": false,
+							"left": 1058,
+							"top": 32,
+							"width": 50.8544921875,
+							"height": 27,
+							"text": "admin"
+						},
+						{
+							"_type": "BPMNEventView",
+							"_id": "AAAAAAGhpEHPJtd0r3s=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"model": {
+								"$ref": "AAAAAAGhpCItadQuAMg="
+							},
+							"subViews": [
+								{
+									"_type": "NodeLabelView",
+									"_id": "AAAAAAGhpEHPJtd11SQ=",
+									"_parent": {
+										"$ref": "AAAAAAGhpEHPJtd0r3s="
+									},
+									"model": {
+										"$ref": "AAAAAAGhpCItadQuAMg="
+									},
+									"visible": false,
+									"font": "Arial;13;0",
+									"parentStyle": false,
+									"left": 595.25732421875,
+									"top": 857.5,
+									"width": 105.4853515625,
+									"height": 13,
+									"alpha": -1.5707963267948966,
+									"distance": 36
+								}
+							],
+							"fillColor": "#000000",
+							"font": "Arial;13;0",
+							"parentStyle": false,
+							"containerChangeable": true,
+							"left": 629,
+							"top": 812,
+							"width": 38,
+							"height": 32,
+							"nameLabel": {
+								"$ref": "AAAAAAGhpEHPJtd11SQ="
+							}
+						},
+						{
+							"_type": "UMLTextView",
+							"_id": "AAAAAAGhpG9DoZM0qps=",
+							"_parent": {
+								"$ref": "AAAAAAGIalrH9V/Rgvk="
+							},
+							"font": "Arial;20;0",
+							"parentStyle": false,
+							"left": 392,
+							"width": 576,
+							"height": 52,
+							"text": "activity digram pemesanan pelanggan hingga diproses admin"
+						}
+					]
+				},
+				{
+					"_type": "BPMNTask",
+					"_id": "AAAAAAGhpB7bWtNHwMI=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "BPMNTask1",
+					"ownedElements": [
+						{
+							"_type": "BPMNSequenceFlow",
+							"_id": "AAAAAAGhpB79dtNYQnM=",
+							"_parent": {
+								"$ref": "AAAAAAGhpB7bWtNHwMI="
+							},
+							"source": {
+								"$ref": "AAAAAAGhpB7bWtNHwMI="
+							},
+							"target": {
+								"$ref": "AAAAAAGhpB7reNNPm74="
+							}
+						}
+					]
+				},
+				{
+					"_type": "BPMNExclusiveGateway",
+					"_id": "AAAAAAGhpB7reNNPm74=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "BPMNExclusiveGateway1",
+					"gatewayDirection": "unspecified"
+				},
+				{
+					"_type": "BPMNTask",
+					"_id": "AAAAAAGhpCFAYNO+eeo=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "buka katalog pilih produk",
+					"ownedElements": [
+						{
+							"_type": "BPMNSequenceFlow",
+							"_id": "AAAAAAGhpCn9OtT/pes=",
+							"_parent": {
+								"$ref": "AAAAAAGhpCFAYNO+eeo="
+							},
+							"source": {
+								"$ref": "AAAAAAGhpCFAYNO+eeo="
+							},
+							"target": {
+								"$ref": "AAAAAAGhpCFJUNPGkVA="
+							}
+						}
+					]
+				},
+				{
+					"_type": "BPMNTask",
+					"_id": "AAAAAAGhpCFJUNPGkVA=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "tambah produk ke keranjang",
+					"ownedElements": [
+						{
+							"_type": "BPMNMessageFlow",
+							"_id": "AAAAAAGhpCh7nNTP9Mo=",
+							"_parent": {
+								"$ref": "AAAAAAGhpCFJUNPGkVA="
+							},
+							"name": "ya",
+							"source": {
+								"$ref": "AAAAAAGhpCFJUNPGkVA="
+							},
+							"target": {
+								"$ref": "AAAAAAGhpCFJUNPGkVA="
+							}
+						}
+					]
+				},
+				{
+					"_type": "BPMNTask",
+					"_id": "AAAAAAGhpCFRe9PO8YQ=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "ubah jumlah atau hapus item",
+					"ownedElements": [
+						{
+							"_type": "BPMNMessageFlow",
+							"_id": "AAAAAAGhpCaModSdqW4=",
+							"_parent": {
+								"$ref": "AAAAAAGhpCFRe9PO8YQ="
+							},
+							"name": "ya",
+							"source": {
+								"$ref": "AAAAAAGhpCFJUNPGkVA="
+							},
+							"target": {
+								"$ref": "AAAAAAGhpCILaNQcaUU="
+							}
+						}
+					]
+				},
+				{
+					"_type": "BPMNTask",
+					"_id": "AAAAAAGhpCFcptPWXg4=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "isi nama meja dan catatan"
+				},
+				{
+					"_type": "BPMNTask",
+					"_id": "AAAAAAGhpCFm7tPewlg=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "perbaiki data pesanan"
+				},
+				{
+					"_type": "BPMNTask",
+					"_id": "AAAAAAGhpCFvOdPmRec=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "kirim pesan"
+				},
+				{
+					"_type": "BPMNTask",
+					"_id": "AAAAAAGhpCF4itPu9HE=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "terima kode pesanan"
+				},
+				{
+					"_type": "BPMNTask",
+					"_id": "AAAAAAGhpCF/WNP25sg=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "simpan pesanan buat kode"
+				},
+				{
+					"_type": "BPMNTask",
+					"_id": "AAAAAAGhpCGIfdP+rRg=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "Lihat pesanan masuk"
+				},
+				{
+					"_type": "BPMNTask",
+					"_id": "AAAAAAGhpCGP8tQGkFY=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "mulai memproses pesanan"
+				},
+				{
+					"_type": "BPMNExclusiveGateway",
+					"_id": "AAAAAAGhpCGnGNQPay0=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"name": "BPMNExclusiveGateway2",
+					"gatewayDirection": "unspecified"
+				},
+				{
+					"_type": "BPMNExclusiveGateway",
+					"_id": "AAAAAAGhpCILaNQcaUU=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"ownedElements": [
+						{
+							"_type": "BPMNSequenceFlow",
+							"_id": "AAAAAAGhpCpmR9UMQMs=",
+							"_parent": {
+								"$ref": "AAAAAAGhpCILaNQcaUU="
+							},
+							"source": {
+								"$ref": "AAAAAAGhpCILaNQcaUU="
+							},
+							"target": {
+								"$ref": "AAAAAAGhpCFRe9PO8YQ="
+							}
+						}
+					],
+					"gatewayDirection": "unspecified"
+				},
+				{
+					"_type": "BPMNExclusiveGateway",
+					"_id": "AAAAAAGhpCIXS9QlqsA=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"gatewayDirection": "unspecified"
+				},
+				{
+					"_type": "BPMNStartEvent",
+					"_id": "AAAAAAGhpCItadQuAMg=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					},
+					"ownedElements": [
+						{
+							"_type": "BPMNSequenceFlow",
+							"_id": "AAAAAAGhpCnenNT2hOQ=",
+							"_parent": {
+								"$ref": "AAAAAAGhpCItadQuAMg="
+							},
+							"source": {
+								"$ref": "AAAAAAGhpCItadQuAMg="
+							},
+							"target": {
+								"$ref": "AAAAAAGhpCFAYNO+eeo="
+							}
+						}
+					]
+				},
+				{
+					"_type": "BPMNEndEvent",
+					"_id": "AAAAAAGhpCKiFtQ57Sw=",
+					"_parent": {
+						"$ref": "AAAAAAGIalrH9F/QGPM="
+					}
+				}
+			]
+		}
+	],
+	"documentVersion": 1
+}
